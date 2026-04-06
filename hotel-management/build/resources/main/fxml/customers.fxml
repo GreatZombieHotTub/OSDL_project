@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.osdl.hotel.ui.CustomersController"
+            stylesheets="@../css/customers.css">
+  <top>
+    <VBox spacing="12.0">
+      <padding>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+      </padding>
+      <children>
+        <Label styleClass="screen-title" text="Guest profiles"/>
+        <Label styleClass="hint" text="Contact details for bookings and billing."/>
+        <GridPane hgap="10.0" vgap="8.0">
+          <columnConstraints>
+            <ColumnConstraints minWidth="70.0"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="220.0"/>
+            <ColumnConstraints minWidth="70.0"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0"/>
+          </columnConstraints>
+          <children>
+            <Label text="Name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="tfName" promptText="Full name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Email" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="tfEmail" promptText="name@host" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+            <Label text="Phone" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="tfPhone" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <HBox spacing="8.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+              <children>
+                <Button mnemonicParsing="false" onAction="#onAddCustomer" styleClass="success-btn" text="Save guest"/>
+                <Button mnemonicParsing="false" onAction="#onRefreshList" text="Reload"/>
+              </children>
+            </HBox>
+          </children>
+        </GridPane>
+      </children>
+    </VBox>
+  </top>
+  <center>
+    <VBox spacing="8.0" BorderPane.alignment="CENTER">
+      <padding>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="4.0"/>
+      </padding>
+      <children>
+        <Label styleClass="section-title" text="Directory"/>
+        <TableView fx:id="tableCustomers" VBox.vgrow="ALWAYS">
+          <columns>
+            <TableColumn fx:id="colName" prefWidth="200.0" text="Name"/>
+            <TableColumn fx:id="colEmail" prefWidth="260.0" text="Email"/>
+            <TableColumn fx:id="colPhone" prefWidth="160.0" text="Phone"/>
+          </columns>
+        </TableView>
+      </children>
+    </VBox>
+  </center>
+</BorderPane>

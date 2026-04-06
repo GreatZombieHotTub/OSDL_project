@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<SplitPane dividerPositions="0.42" orientation="VERTICAL" xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.osdl.hotel.ui.RoomsController"
+           stylesheets="@../css/rooms.css">
+  <items>
+    <VBox spacing="12.0">
+      <padding>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+      </padding>
+      <children>
+        <Label styleClass="screen-title" text="Room inventory"/>
+        <Label styleClass="hint" text="Add rooms and filter the grid below."/>
+        <GridPane hgap="10.0" vgap="10.0">
+          <columnConstraints>
+            <ColumnConstraints minWidth="80.0"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0"/>
+            <ColumnConstraints minWidth="80.0"/>
+            <ColumnConstraints minWidth="120.0"/>
+          </columnConstraints>
+          <children>
+            <Label text="Number" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="tfNumber" promptText="e.g. 405" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Type" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="cbType" prefWidth="180.0" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+            <Label text="Nightly rate" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Spinner fx:id="spRate" editable="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <HBox spacing="8.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+              <children>
+                <Button mnemonicParsing="false" onAction="#onAddRoom" styleClass="accent-btn" text="Add room"/>
+              </children>
+            </HBox>
+          </children>
+        </GridPane>
+      </children>
+    </VBox>
+    <VBox spacing="10.0">
+      <padding>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+      </padding>
+      <children>
+        <Label styleClass="section-title" text="Filter &amp; browse"/>
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+          <children>
+            <Label text="Type"/>
+            <ComboBox fx:id="cbFilterType" prefWidth="180.0"/>
+            <Label text="Availability"/>
+            <ComboBox fx:id="cbFilterAvail" prefWidth="160.0"/>
+            <Button mnemonicParsing="false" onAction="#onApplyFilter" text="Apply"/>
+          </children>
+        </HBox>
+        <TableView fx:id="tableRooms" VBox.vgrow="ALWAYS">
+          <columns>
+            <TableColumn fx:id="colNumber" prefWidth="100.0" text="Number"/>
+            <TableColumn fx:id="colType" prefWidth="120.0" text="Type"/>
+            <TableColumn fx:id="colRate" prefWidth="100.0" text="Rate"/>
+            <TableColumn fx:id="colAvail" prefWidth="100.0" text="Available"/>
+          </columns>
+        </TableView>
+      </children>
+    </VBox>
+  </items>
+</SplitPane>

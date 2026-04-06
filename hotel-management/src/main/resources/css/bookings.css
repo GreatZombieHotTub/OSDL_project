@@ -1,0 +1,68 @@
+.root {
+  -fx-background-color: #1b1024;
+}
+
+.screen-title {
+  -fx-font-size: 22px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #f3e8ff;
+}
+
+.section-title {
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #dcbfff;
+}
+
+.hint {
+  -fx-text-fill: #c4a8e0;
+}
+
+.booking-toolbar {
+  -fx-background-color: #261735;
+  -fx-background-radius: 10px;
+  -fx-padding: 8px 10px;
+}
+
+.booking-toolbar .label {
+  -fx-text-fill: #ead9ff;
+}
+
+.combo-box, .date-picker, .button {
+  -fx-background-radius: 8px;
+}
+
+.primary-btn {
+  -fx-background-color: #7c3aed;
+  -fx-text-fill: white;
+}
+
+.primary-btn:hover {
+  -fx-background-color: #6d28d9;
+}
+
+.warn-btn {
+  -fx-background-color: #db2777;
+  -fx-text-fill: white;
+}
+
+.warn-btn:hover {
+  -fx-background-color: #be185d;
+}
+
+.table-view {
+  -fx-background-color: #241830;
+  -fx-background-radius: 10px;
+}
+
+.table-view .column-header-background {
+  -fx-background-color: #322347;
+}
+
+.table-view .table-cell {
+  -fx-text-fill: #efe7fb;
+}
+
+.separator {
+  -fx-background-color: #3f2f55;
+}
