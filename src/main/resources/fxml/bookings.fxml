@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.osdl.hotel.ui.BookingsController"
+      stylesheets="@../css/bookings.css" spacing="12.0">
+  <padding>
+    <Insets bottom="14.0" left="14.0" right="14.0" top="14.0"/>
+  </padding>
+  <children>
+    <Label styleClass="screen-title" text="Reservations"/>
+    <Label styleClass="hint" text="Book an available room; check out generates a bill (nights + service fee + tax)."/>
+    <ToolBar styleClass="booking-toolbar">
+      <items>
+        <Label text="Room"/>
+        <ComboBox fx:id="cbRoom" prefWidth="260.0"/>
+        <Separator orientation="VERTICAL"/>
+        <Label text="Guest"/>
+        <ComboBox fx:id="cbCustomer" prefWidth="260.0"/>
+        <Separator orientation="VERTICAL"/>
+        <Label text="Check-in"/>
+        <DatePicker fx:id="dpCheckIn"/>
+        <Label text="Check-out"/>
+        <DatePicker fx:id="dpCheckOut"/>
+        <Button mnemonicParsing="false" onAction="#onCreateBooking" styleClass="primary-btn" text="Create booking"/>
+        <Button mnemonicParsing="false" onAction="#onCheckoutSelected" styleClass="warn-btn" text="Check out selected"/>
+        <Button mnemonicParsing="false" onAction="#onReload" text="Reload"/>
+      </items>
+    </ToolBar>
+    <Separator/>
+    <Label styleClass="section-title" text="All bookings"/>
+    <TableView fx:id="tableBookings" VBox.vgrow="ALWAYS">
+      <columns>
+        <TableColumn fx:id="colRoom" prefWidth="90.0" text="Room"/>
+        <TableColumn fx:id="colGuest" prefWidth="180.0" text="Guest"/>
+        <TableColumn fx:id="colIn" prefWidth="110.0" text="Check-in"/>
+        <TableColumn fx:id="colOut" prefWidth="110.0" text="Check-out"/>
+        <TableColumn fx:id="colStatus" prefWidth="110.0" text="Status"/>
+      </columns>
+    </TableView>
+  </children>
+</VBox>

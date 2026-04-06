@@ -1,0 +1,63 @@
+.root {
+  -fx-background-color: #f7f7fb;
+}
+
+.screen-title {
+  -fx-font-size: 22px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2430;
+}
+
+.section-title {
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #3a4252;
+}
+
+.hint {
+  -fx-text-fill: #5c6475;
+}
+
+.mono-path {
+  -fx-font-family: Consolas, "Courier New", monospace;
+  -fx-font-size: 11px;
+  -fx-text-fill: #4b5568;
+}
+
+.accent-btn {
+  -fx-background-color: #2563eb;
+  -fx-text-fill: white;
+  -fx-background-radius: 8px;
+}
+
+.accent-btn:hover {
+  -fx-background-color: #1d4ed8;
+}
+
+.split-pane-divider {
+  -fx-background-color: #d8ddef;
+}
+
+.table-view {
+  -fx-background-color: white;
+  -fx-background-radius: 10px;
+}
+
+.table-view .column-header-background {
+  -fx-background-color: #e7eaf3;
+}
+
+.text-area {
+  -fx-background-radius: 10px;
+  -fx-control-inner-background: #fafbff;
+  -fx-font-family: Consolas, "Courier New", monospace;
+  -fx-font-size: 12px;
+}
+
+.tool-bar {
+  -fx-background-color: transparent;
+}
+
+.button {
+  -fx-background-radius: 8px;
+}

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.osdl.hotel.ui.BillingController"
+            stylesheets="@/css/billing.css">
+  <top>
+    <VBox spacing="8.0">
+      <padding>
+        <Insets bottom="8.0" left="12.0" right="12.0" top="12.0"/>
+      </padding>
+      <children>
+        <Label styleClass="screen-title" text="Billing and folios"/>
+        <Label styleClass="hint" text="Invoices at checkout (JDBC). Add extra charges below before exporting."/>
+        <Label fx:id="lblDataPath" styleClass="mono-path" wrapText="true" text=""/>
+
+        <!-- Extra charges section -->
+        <Label styleClass="section-title" text="Add Extra Charges to Selected Bill"/>
+        <GridPane hgap="10.0" vgap="8.0">
+          <columnConstraints>
+            <ColumnConstraints minWidth="120.0"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0"/>
+            <ColumnConstraints minWidth="100.0"/>
+            <ColumnConstraints minWidth="100.0"/>
+          </columnConstraints>
+          <children>
+            <Label text="Service" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="cbExtraService" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Amount ($)" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="tfExtraAmount" promptText="0.00" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+          </children>
+        </GridPane>
+        <HBox spacing="8.0">
+          <children>
+            <Button mnemonicParsing="false" onAction="#onAddExtraCharge" styleClass="accent-btn" text="Add Charge"/>
+            <Button mnemonicParsing="false" onAction="#onReload" text="Reload"/>
+            <Button mnemonicParsing="false" onAction="#onExportSelected" styleClass="accent-btn" text="Export selected…"/>
+          </children>
+        </HBox>
+        <Label fx:id="lblChargeMsg" text=""/>
+      </children>
+    </VBox>
+  </top>
+  <center>
+    <SplitPane dividerPositions="0.55" BorderPane.alignment="CENTER">
+      <items>
+        <VBox spacing="6.0">
+          <padding>
+            <Insets bottom="8.0" left="12.0" right="6.0" top="4.0"/>
+          </padding>
+          <children>
+            <Label styleClass="section-title" text="Posted bills"/>
+            <TableView fx:id="tableBills" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colBillId" prefWidth="220.0" text="Bill ID"/>
+                <TableColumn fx:id="colGuest" prefWidth="140.0" text="Guest"/>
+                <TableColumn fx:id="colRoom" prefWidth="80.0" text="Room"/>
+                <TableColumn fx:id="colTotal" prefWidth="80.0" text="Total"/>
+                <TableColumn fx:id="colIssued" prefWidth="150.0" text="Issued"/>
+              </columns>
+            </TableView>
+          </children>
+        </VBox>
+        <VBox spacing="8.0">
+          <padding>
+            <Insets bottom="12.0" left="6.0" right="12.0" top="4.0"/>
+          </padding>
+          <children>
+            <Label styleClass="section-title" text="Line detail"/>
+            <TextArea fx:id="txtDetail" wrapText="true" VBox.vgrow="ALWAYS" editable="false" prefRowCount="18"/>
+          </children>
+        </VBox>
+      </items>
+    </SplitPane>
+  </center>
+</BorderPane>
